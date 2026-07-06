@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MD Fahad Mia | Premium Portfolio & Terminal</title>
+    <!-- Tailwind CSS for Premium Styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Alpine.js for Dynamic Interactivity & LocalStorage CRUD -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: '#D4AF37',
+                        obsidian: '#000000',
+                        charcoal: '#0B0B0B',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #000000; color: #ffffff; scroll-behavior: smooth; }
+        .glass { background: rgba(11, 11, 11, 0.6); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .gold-glow:hover { box-shadow: 0 0 25px rgba(212, 175, 55, 0.2); border-color: rgba(212, 175, 55, 0.4); }
+    </style>
+</head>
+<body x-data="portfolioApp()" x-init="initData()">
+
+    <!-- BACKGROUND GLOW EFFECTS -->
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1400px] h-[600px] bg-gradient-to-b from-[#d4af3708] to-transparent blur-[120px] pointer-events-none"></div>
+
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 left-0 w-full z-40 bg-black/80 backdrop-blur-md border-b border-white/5 px-6 py-4 flex justify-between items-center">
+        <div class="text-gold font-bold text-xl tracking-wider font-mono">FAHAD.MIA</div>
+        <div class="hidden md:flex gap-8 text-sm text-gray-400">
+            <a href="#about" class="hover:text-gold transition">About</a>
+            <a href="#services" class="hover:text-gold transition">Services</a>
+            <a href="#projects" class="hover:text-gold transition">Projects</a>
+            <a href="#contact" class="hover:text-gold transition">Contact</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="min-h-screen flex flex-col justify-center items-center text-center px-4 pt-20">
+        <span class="text-gold text-xs font-mono tracking-[0.3em] uppercase bg-gold/10 px-4 py-1.5 rounded-full border border-gold/20">
+            Welcome to the Matrix
+        </span>
+        <h1 class="mt-6 text-4xl md:text-7xl font-extrabold tracking-tight max-w-4xl bg-gradient-to-b from-white to-gray-500 bg-clip-text text-transparent" 
+            x-text="db.profile.headline">
+        </h1>
+        <p class="mt-6 text-gray-400 text-sm md:text-lg max-w-2xl leading-relaxed" 
+           x-text="db.profile.subtext">
+        </p>
+        <div class="mt-10 flex gap-4 justify-center">
+            <a href="#projects" class="bg-gold text-black font-semibold text-sm px-8 py-3.5 rounded-lg hover:bg-white transition-all shadow-[0_0_30px_rgba(212,175,55,0.2)]">
+                Explore Projects
+            </a>
+            <a href="#contact" class="bg-charcoal border border-white/10 text-white font-semibold text-sm px-8 py-3.5 rounded-lg hover:border-gold transition-all">
+                Get In Touch
+            </a>
+        </div>
+    </section>
+
+    <!-- ABOUT ME SECTION -->
+    <section id="about" class="py-24 max-w-6xl mx-auto px-6 border-t border-white/5">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 items-start">
+            <div>
+                <h2 class="text-xs font-mono tracking-widest text-gold uppercase">01 / Profile Core</h2>
+                <h3 class="text-3xl font-bold mt-2">Architecting Solutions</h3>
+                <div class="mt-6 flex flex-wrap gap-2">
+                    <template x-for="tech in db.profile.techStack">
+                        <span class="text-xs bg-charcoal border border-white/5 px-3 py-1.5 rounded text-gray-400" x-text="tech"></span>
+                    </template>
+                </div>
+            </div>
+            <div class="md:col-span-2 space-y-6">
+                <p class="text-gray-300 leading-relaxed text-lg font-light text-justify" x-text="db.profile.bio"></p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+                    <template x-for="metric in db.profile.metrics">
+                        <div class="p-4 bg-charcoal border border-white/5 rounded-xl">
+                            <div class="text-gold text-lg font-mono font-bold" x-text="metric.text"></div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="py-24 bg-[#050505] border-t border-white/5">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-xs font-mono tracking-widest text-gold uppercase text-center">02 / Ecosystem</h2>
+            <h3 class="text-3xl font-bold text-center mt-2 mb-16">Services & Specializations</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <template x-for="service in db.services">
+                    <div class="p-8 bg-charcoal border border-white/5 rounded-xl hover:border-gold/30 transition-all group">
+                        <h4 class="text-xl font-semibold mb-3 text-white group-hover:text-gold transition-colors" x-text="service.title"></h4>
+                        <p class="text-gray-400 text-sm leading-relaxed" x-text="service.desc"></p>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO GRID SECTION -->
+    <section id="projects" class="py-24 max-w-6xl mx-auto px-6 border-t border-white/5">
+        <h2 class="text-xs font-mono tracking-widest text-gold uppercase">03 / Selected Works</h2>
+        <h3 class="text-3xl font-bold mt-2 mb-12">Dynamic Showcase</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <template x-for="project in db.projects.filter(p => p.published)">
+                <div class="bg-charcoal border border-white/5 rounded-xl overflow-hidden hover:border-white/10 transition group">
+                    <div class="h-48 bg-black flex items-center justify-center border-b border-white/5 relative">
+                        <div class="absolute top-4 right-4 bg-black/80 text-gold text-xs font-mono px-3 py-1 rounded-full border border-gold/20" x-text="project.category"></div>
+                        <span class="text-gray-600 font-mono text-xs tracking-widest">[ CODE DYNAMIC PREVIEW ]</span>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold mb-2 text-white" x-text="project.title"></h4>
+                        <p class="text-gray-400 text-sm mb-6 line-clamp-2" x-text="project.desc"></p>
+                        <div class="flex gap-4">
+                            <a :href="project.github" class="text-xs font-mono text-gray-400 hover:text-white transition">Repository</a>
+                            <a :href="project.live" class="text-xs font-mono text-gold hover:underline transition">Live Session &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-24 bg-[#050505] border-t border-white/5">
+        <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12">
+            <div>
+                <h2 class="text-xs font-mono tracking-widest text-gold uppercase">04 / Connectivity</h2>
+                <h3 class="text-3xl font-bold mt-2 mb-6">Let's Create Reality</h3>
+                <p class="text-gray-400 text-sm max-w-md leading-relaxed mb-8">Open for integrations, branding, and quantitative trading consultation node.</p>
+                <div class="space-y-4 font-mono text-sm text-gray-300">
+                    <div>Email: <span x-text="db.contact.email"></span></div>
+                    <div>Phone: <span x-text="db.contact.phone"></span></div>
+                </div>
+                <div class="flex gap-4 mt-8">
+                    <a :href="db.contact.linkedin" class="text-sm font-mono text-gray-400 hover:text-gold">LinkedIn</a>
+                    <a :href="db.contact.facebook" class="text-sm font-mono text-gray-400 hover:text-gold">Facebook</a>
+                </div>
+            </div>
+            <form @submit.prevent class="space-y-4">
+                <input type="text" placeholder="Your Name" class="w-full bg-charcoal border border-white/5 p-4 rounded-lg text-sm text-white focus:outline-none focus:border-gold" />
+                <textarea placeholder="Message" rows="4" class="w-full bg-charcoal border border-white/5 p-4 rounded-lg text-sm text-white focus:outline-none focus:border-gold resize-none"></textarea>
+                <button class="w-full bg-charcoal border border-white/10 text-gold py-4 rounded-lg hover:bg-gold hover:text-black font-semibold text-sm transition-all uppercase tracking-wider font-mono">Transmit</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- HIDDEN TERMINAL GATEWAY (ADMIN PANEL) -->
+    <div x-show="isAdminOpen" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl flex items-center justify-center p-4" x-cloak>
+        
+        <!-- LOGIN PORTAL -->
+        <div x-show="!isLoggedIn" class="bg-charcoal border border-gold/20 p-8 rounded-2xl w-full max-w-sm relative">
+            <button @click="isAdminOpen = false" class="absolute top-4 right-4 text-gray-500 hover:text-white">&times; Close</button>
+            <h3 class="text-center font-mono font-bold text-lg text-gold mb-6">TERMINAL SECURITY</h3>
+            <form @submit.prevent="handleLogin" class="space-y-4">
+                <input type="text" x-model="loginId" placeholder="Login ID" class="w-full bg-black border border-white/10 p-3 rounded text-sm text-center font-mono focus:border-gold focus:outline-none text-white" required />
+                <input type="password" x-model="password" placeholder="Password" class="w-full bg-black border border-white/10 p-3 rounded text-sm text-center font-mono focus:border-gold focus:outline-none text-white" required />
+                <button type="submit" class="w-full bg-gold text-black py-3 rounded font-semibold text-sm hover:bg-white transition">Authorize Node</button>
+            </form>
+        </div>
+
+        <!-- DYNAMIC CRUD DASHBOARD -->
+        <div x-show="isLoggedIn" class="bg-charcoal border border-white/10 w-full max-w-5xl h-[85vh] rounded-2xl flex flex-col overflow-hidden" x-cloak>
+            <div class="bg-black p-4 border-b border-white/5 flex justify-between items-center px-6">
+                <span class="text-xs font-mono text-emerald-400 font-semibold">// OPERATOR MODE ACTIVE: FAHAD MIA</span>
+                <div class="flex gap-4">
+                    <button @click="isLoggedIn = false" class="text-xs bg-red-950/50 text-red-400 border border-red-900 px-3 py-1.5 rounded hover:bg-red-900 transition">Disconnect</button>
+                    <button @click="isAdminOpen = false" class="text-xs bg-neutral-800 text-gray-300 px-3 py-1.5 rounded hover:bg-neutral-700 transition">Exit View</button>
+                </div>
+            </div>
+
+            <div class="flex-1 overflow-y-auto p-6 space-y-8">
+                <!-- PROFILE SYNC -->
+                <div class="bg-black/50 border border-white/5 p-6 rounded-xl space-y-4">
+                    <h4 class="text-xs font-mono text-gold uppercase tracking-wider">01 / Headline & Profile Content</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <input type="text" x-model="db.profile.headline" @input="save" class="bg-black border border-white/10 p-3 rounded text-sm text-white focus:outline-none" />
+                        <input type="text" x-model="db.profile.role" @input="save" class="bg-black border border-white/10 p-3 rounded text-sm text-white focus:outline-none" />
+                    </div>
+                    <textarea x-model="db.profile.bio" @input="save" rows="3" class="w-full bg-black border border-white/10 p-3 rounded text-sm text-white focus:outline-none resize-none"></textarea>
+                </div>
+
+                <!-- PORTFOLIO CRUD LAYER -->
+                <div class="bg-black/50 border border-white/5 p-6 rounded-xl space-y-4">
+                    <div class="flex justify-between items-center">
+                        <h4 class="text-xs font-mono text-gold uppercase tracking-wider">02 / Dynamic Project Matrix</h4>
+                        <button @click="addProject" class="text-xs bg-gold text-black px-3 py-1.5 rounded font-semibold">+ Add Node</button>
+                    </div>
+                    <div class="space-y-4">
+                        <template x-for="(project, index) in db.projects" :key="project.id">
+                            <div class="bg-black border border-white/5 p-4 rounded-xl grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
+                                <div class="md:col-span-1 space-y-2">
+                                    <input type="text" x-model="project.title" @input="save" class="w-full bg-charcoal border border-white/10 p-2 rounded text-xs text-white" />
+                                    <input type="text" x-model="project.category" @input="save" class="w-full bg-charcoal border border-white/10 p-2 rounded text-xs text-white" />
+                                </div>
+                                <div class="md:col-span-2">
+                                    <textarea x-model="project.desc" @input="save" rows="2" class="w-full bg-charcoal border border-white/10 p-2 rounded text-xs text-white resize-none"></textarea>
+                                </div>
+                                <div class="flex flex-col items-end gap-2">
+                                    <label class="flex items-center gap-2 text-xs text-gray-400">
+                                        <input type="checkbox" x-model="project.published" @change="save" class="accent-gold" /> Live Stream
+                                    </label>
+                                    <button @click="deleteProject(project.id)" class="text-xs text-red-400 bg-red-950/20 border border-red-900 px-2 py-1 rounded hover:bg-red-900 transition">Delete</button>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CODE CONTROLLER LOGIC -->
+    <script>
+        function portfolioApp() {
+            return {
+                isAdminOpen: false,
+                isLoggedIn: false,
+                loginId: '',
+                password: '',
+                db: null,
+
+                initData() {
+                    const saved = localStorage.getItem('fahad_db');
+                    if (saved) {
+                        this.db = JSON.parse(saved);
+                    } else {
+                        this.db = {
+                            profile: {
+                                headline: "Crafting High-Performance Digital Experiences & Smart Solutions.",
+                                subtext: "Specializing in modern web development, intelligent automation, and impactful digital content.",
+                                role: "Learner, Gamer, Full-Stack Developer, Content Creator",
+                                bio: "I am a passionate tech enthusiast, developer, and content creator dedicated to building innovative software solutions. My journey involves deep dives into modern web architectures, UI/UX design, and financial market analysis.",
+                                techStack: ["Python", "React.js", "Next.js", "Node.js", "Firebase", "GitHub"],
+                                metrics: [{id:1, text:"2+ Years of Coding & Creation"}, {id:2, text:"7+ Successful Projects"}]
+                            },
+                            services: [
+                                {id:1, title:"Web Development", desc:"Building ultra-fast, premium, and fully responsive web applications using modern frameworks like React and Next.js."},
+                                {id:2, title:"Digital Content & Branding", desc:"Designing premium logos, banners, and high-retention video assets to establish a powerful online brand presence."},
+                                {id:3, title:"UI/UX & Interactive Design", desc:"Crafting clean, cinematic, and glassmorphic interfaces that provide users with seamless and intuitive navigation."}
+                            ],
+                            projects: [
+                                {id:1, title:"AgentHub AI", desc:"An advanced AI prompt-base and automation dashboard tailored for creators and developers.", category:"AI / Web App", github:"#", live:"#", published:true},
+                                {id:2, title:"QUANTUM TRADE", desc:"An interactive Forex market analytical dashboard with real-time currency pairs tracking.", category:"Finance / Web App", github:"#", live:"#", published:true}
+                            ],
+                            contact: { email: "fahad.mia.contact@gmal.com", phone: "+8801941063121", linkedin: "#", facebook: "#" }
+                        };
+                        this.save();
+                    }
+
+                    // Key event trigger initialization (Ctrl + Shift + A)
+                    window.addEventListener('keydown', (e) => {
+                        if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
+                            e.preventDefault();
+                            this.isAdminOpen = true;
+                        }
+                    });
+                },
+                handleLogin() {
+                    if (this.loginId === "236533" && this.password === "fahad236533") {
+                        this.isLoggedIn = true;
+                    } else {
+                        alert("Access Denied. Token mismatch.");
+                    }
+                },
+                addProject() {
+                    this.db.projects.push({
+                        id: Date.now(),
+                        title: "New Architectural Node",
+                        desc: "Modify via secure panel dashboard.",
+                        category: "Web / System",
+                        github: "#",
+                        live: "#",
+                        published: true
+                    });
+                    this.save();
+                },
+                deleteProject(id) {
+                    this.db.projects = this.db.projects.filter(p => p.id !== id);
+                    this.save();
+                },
+                save() {
+                    localStorage.setItem('fahad_db', JSON.stringify(this.db));
+                }
+            }
+        }
+    </script>
+</body>
+</html>
